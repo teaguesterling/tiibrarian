@@ -138,12 +138,12 @@ from that file; never print it or commit it, and do not use the device keys in
 ```bash
 export TIINY_AUTH_KEY="$(sed -n 's/^<TOKEN_VAR>=//p' <token-file>)"
 export TIINY_EMBED_URL=https://<gateway>/v1/embeddings
-export TIINY_EMBED_MODEL=pygmy-embed/Qwen/Qwen3-Embedding-0.6B   # pygmy: the ONLY encoder that matches the index
+export TIINY_EMBED_MODEL=<device>/Qwen/Qwen3-Embedding-0.6B   # the ONLY encoder that matches the index
 export TIINY_CHAT_URL=https://<gateway>/v1/chat/completions
 export TIINY_CHAT_MODEL=puffskein/default                         # puffskein, a reasoning model
 ```
 
-- **Not** `puffskein-embed/Qwen/Qwen3-Embedding-4b`: it is a different encoder from the one that built the index.
+- **Not** `<device>/Qwen/Qwen3-Embedding-4b`: it is a different encoder from the one that built the index.
 - Device work goes through Slurm with both licenses, one query at a time (pygmy wedges
   under concurrent load): `srun -n 1 -c 2 --mem=8G -p batch -L tiiny-pygmy,tiiny-puffskein ...`.
   A 503 from puffskein means it is busy; retry later.
